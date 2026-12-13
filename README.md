@@ -21,11 +21,11 @@ npx wrangler login                          # opens the browser to sign in
 npx wrangler kv namespace create SCORES     # prints an id
 ```
 
-Paste that id into `wrangler.jsonc` where it says `PASTE_KV_NAMESPACE_ID_HERE`. Then set the event code (any word you like, e.g. `AARON30`) and deploy:
+Paste that id into `wrangler.jsonc` where it says `PASTE_KV_NAMESPACE_ID_HERE` (if Wrangler offers to add the binding for you, say yes and then delete the placeholder entry, so there's only one `SCORES`). Then deploy, and set the event code after (the Worker has to exist first):
 
 ```sh
-npx wrangler secret put EVENT_CODE          # type the code when asked
 npx wrangler deploy                         # prints your URL, e.g. https://pubgolf.<you>.workers.dev
+npx wrangler secret put EVENT_CODE          # the name stays EVENT_CODE; type your code (e.g. AARON26) as the value
 ```
 
 **Custom domain (optional):** Cloudflare dashboard → Workers & Pages → pubgolf → Settings → Domains & Routes → Add → Custom domain, e.g. `golf.yourdomain.com`.
