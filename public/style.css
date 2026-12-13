@@ -1,0 +1,92 @@
+:root{--ink:#2B1B0E;--cream:#FFF4D6;--grass:#3E9B4F;--grass-d:#2E7D3C;--gold:#F5B82E;--red:#B83224;--red-d:#7E1F16;--muted:#5A4632}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--ink)}
+body{font-family:'VT323',monospace;color:var(--ink);-webkit-tap-highlight-color:transparent}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border-radius:0}
+a{color:inherit}
+.pf{font-family:'Press Start 2P',monospace}
+.app{max-width:480px;margin:0 auto;min-height:100dvh;background:var(--grass);display:flex;flex-direction:column;position:relative}
+.px{box-shadow:4px 0 0 var(--ink),-4px 0 0 var(--ink),0 4px 0 var(--ink),0 -4px 0 var(--ink)}
+.bar{height:64px;flex:none;background:var(--ink);color:var(--cream);display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 16px;padding-top:env(safe-area-inset-top)}
+.bar .t{font-family:'Press Start 2P',monospace;font-size:12px}
+.badge{font-family:'Press Start 2P',monospace;font-size:10px;background:var(--gold);color:var(--ink);padding:6px 8px;white-space:nowrap}
+.linkbtn{background:none;border:0;color:var(--cream);font-family:'Press Start 2P',monospace;font-size:10px;padding:14px 0}
+.main{flex:1;padding:16px 14px;display:flex;flex-direction:column;gap:12px}
+.panel{background:var(--cream);padding:18px 16px;display:flex;flex-direction:column;gap:14px}
+h1,h2,h3,p{margin:0}
+.h1{font-family:'Press Start 2P',monospace;font-size:24px;line-height:1.3}
+.h2{font-family:'Press Start 2P',monospace;font-size:13px;line-height:1.5}
+.lbl{font-family:'Press Start 2P',monospace;font-size:10px;line-height:1.5}
+.body{font-size:21px;line-height:1.15}
+.muted{color:var(--muted)}
+.cta{display:flex;align-items:center;justify-content:center;height:56px;width:100%;border:0;background:var(--red);color:#fff;text-decoration:none;font-family:'Press Start 2P',monospace;font-size:12px;box-shadow:inset -4px -4px 0 var(--red-d),0 0 0 3px var(--ink)}
+.cta:active{transform:translateY(2px)}
+.cta.gold{background:var(--gold);color:var(--ink);box-shadow:inset -4px -4px 0 #C98A12,0 0 0 3px var(--ink)}
+.cta.off{background:var(--cream);color:var(--muted);box-shadow:none;border:3px dashed var(--ink)}
+.ghost{display:flex;align-items:center;justify-content:center;height:50px;flex:1;background:#fff;border:3px solid var(--ink);text-decoration:none;font-family:'Press Start 2P',monospace;font-size:10px;color:var(--ink)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.pair{text-align:left;padding:8px 10px;min-height:56px;border:3px solid var(--ink);background:#fff;font-family:'VT323',monospace}
+.pair.on{background:var(--gold);box-shadow:inset -3px -3px 0 #C98A12}
+.pair b{display:block;font-family:'Press Start 2P',monospace;font-size:9px;font-weight:400}
+.pair span{display:block;font-size:19px;line-height:1.1;margin-top:5px}
+.tab{height:46px;border:3px solid var(--ink);background:var(--cream);font-family:'Press Start 2P',monospace;font-size:10px}
+.tab.on{background:var(--ink);color:var(--gold)}
+.tap{height:236px;width:100%;border:0;background:var(--cream);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;margin-bottom:10px;user-select:none;
+  box-shadow:4px 0 0 var(--ink),-4px 0 0 var(--ink),0 4px 0 var(--ink),0 -4px 0 var(--ink),0 14px 0 #1F5E2C;transition:transform .06s,box-shadow .06s}
+.tap:active,.tap.pressed{transform:translateY(10px);box-shadow:4px 0 0 var(--ink),-4px 0 0 var(--ink),0 4px 0 var(--ink),0 -4px 0 var(--ink),0 4px 0 #1F5E2C}
+.big{font-family:'Press Start 2P',monospace;font-size:84px;line-height:1}
+.diff{font-family:'Press Start 2P',monospace;font-size:11px;padding:8px 12px;color:#fff;background:var(--ink)}
+.diff.over{background:var(--red)}.diff.under{background:#1F6B33}
+.pill{height:50px;border:3px solid var(--ink);border-radius:25px;background:#fff;font-family:'Press Start 2P',monospace;font-size:10px}
+.pill.on{background:var(--gold)}
+.pen{height:56px;padding:0 2px;border:3px solid var(--ink);background:var(--cream);font-family:'VT323',monospace}
+.pen.on{background:var(--gold)}
+.pen b{display:block;font-family:'Press Start 2P',monospace;font-size:11px;font-weight:400}
+.pen span{display:block;font-size:17px;margin-top:2px}
+.strip{display:flex;align-items:center;gap:10px;padding:8px 12px;background:var(--red);color:#fff;border:3px solid var(--ink);text-align:left;width:100%}
+.strip b{font-family:'Press Start 2P',monospace;font-size:9px;color:var(--gold);font-weight:400;flex:none}
+.strip span{font-size:20px;line-height:1.05}
+.field{height:46px;border:3px solid var(--ink);background:#fff;padding:0 12px;font-family:'VT323',monospace;font-size:21px;width:100%;border-radius:0}
+.onmap{color:var(--cream)}
+.nav{height:64px;flex:none;background:var(--ink);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding-bottom:env(safe-area-inset-bottom);position:sticky;bottom:0}
+.nav button{background:none;border:0;color:var(--cream);font-family:'Press Start 2P',monospace;font-size:10px;border-top:4px solid transparent}
+.nav button.on{color:var(--gold);border-top-color:var(--gold)}
+.map{position:relative;width:100%;aspect-ratio:390/520;flex:none}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.map .hit{position:absolute;width:12.3%;aspect-ratio:1;transform:translate(-50%,-50%);background:transparent;border:0;padding:0}
+.map .hit.sel{border:3px dashed var(--cream)}
+.map .hint{position:absolute;left:50%;top:2%;transform:translateX(-50%);background:var(--ink);color:var(--cream);padding:5px 8px;font-family:'Press Start 2P',monospace;font-size:8px}
+.sheet{margin:-14px 12px 12px;background:var(--cream);padding:14px 16px;display:flex;flex-direction:column;gap:8px;position:relative}
+.sheet .row{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.sheet .par{flex:none;font-family:'Press Start 2P',monospace;font-size:10px;background:var(--ink);color:var(--cream);padding:4px 6px}
+.board li{display:grid;grid-template-columns:28px 1fr 64px 44px;align-items:center;padding:0 8px;min-height:30px;font-size:20px}
+.board li.me{background:var(--gold)}
+.board ol{list-style:none;margin:0;padding:0}
+.sc{width:100%;border-collapse:separate;border-spacing:0;font-size:19px;line-height:1}
+.sc th,.sc td{border-bottom:2px solid #E3D3A8;padding:6px 4px;text-align:center}
+.sc th:first-child,.sc td:nth-child(2){text-align:left}
+.sc thead th{font-family:'Press Start 2P',monospace;font-size:8px;font-weight:400}
+.sc tr.cur td,.sc tr.cur th{background:var(--gold)}
+.sc tfoot td,.sc tfoot th{border-top:3px solid var(--ink);border-bottom:0;font-weight:bold}
+.sc button{background:none;border:0;padding:0;text-decoration:underline;font-family:'VT323',monospace;font-size:19px;text-align:left}
+.toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:var(--ink);color:var(--cream);font-family:'Press Start 2P',monospace;font-size:10px;line-height:1.6;padding:10px 14px;max-width:90vw;opacity:0;pointer-events:none;transition:opacity .2s;z-index:30;text-align:center}
+.toast.show{opacity:1}
+.curtain{position:fixed;inset:0;pointer-events:none;z-index:40;display:none}
+.curtain.run{display:block;pointer-events:all}
+.curtain .cols{position:absolute;inset:0;display:flex}
+.curtain .cols i{flex:1;background:var(--ink);transform:translateY(-101%)}
+.curtain.run .cols i{animation:wipe 1.2s steps(6) forwards}
+.curtain .cols i:nth-child(2){animation-delay:.04s}.curtain .cols i:nth-child(3){animation-delay:.08s}.curtain .cols i:nth-child(4){animation-delay:.12s}
+.curtain .cols i:nth-child(5){animation-delay:.16s}.curtain .cols i:nth-child(6){animation-delay:.2s}.curtain .cols i:nth-child(7){animation-delay:.24s}.curtain .cols i:nth-child(8){animation-delay:.28s}
+.curtain .mascot{position:absolute;left:0;right:0;top:28%;display:flex;flex-direction:column;align-items:center;gap:18px;transform:scale(0)}
+.curtain.run .mascot{animation:pop 1.2s steps(3) forwards}
+.bubble{background:var(--cream);padding:14px 16px;font-family:'Press Start 2P',monospace;font-size:13px;line-height:1.6;text-align:center;max-width:300px;white-space:pre-line}
+.wob{animation:wob .5s steps(2) infinite}
+@keyframes wipe{0%{transform:translateY(-101%)}30%,70%{transform:translateY(0)}100%{transform:translateY(101%)}}
+@keyframes pop{0%,25%{transform:scale(0)}35%,68%{transform:scale(1)}78%,100%{transform:scale(0)}}
+@keyframes wob{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+@keyframes hop{50%{transform:translateY(-6px)}}
+.hop{animation:hop .9s steps(2) infinite}
+@media (prefers-reduced-motion:reduce){.curtain.run .cols i,.curtain.run .mascot,.wob,.hop{animation:none}.curtain.run{display:none}}
