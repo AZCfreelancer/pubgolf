@@ -1,13 +1,13 @@
 {
   "title": "Aaron's Birthday Open",
   "pairs": [
-    { "id": "p1", "players": ["Dovid", "Jonah"] },
-    { "id": "p2", "players": ["Dozza", "Ethan"] },
-    { "id": "p3", "players": ["Zac", "Josh"] },
-    { "id": "p4", "players": ["Menachem", "Sam"] },
-    { "id": "p5", "players": ["Corney", "Davy"] },
-    { "id": "p6", "players": ["Davis", "Natan"] },
-    { "id": "p7", "players": ["Gadi", "Tal"] }
+    { "id": "p1", "team": "Red", "color": "#D9412B", "players": ["Dovid", "Jonah"] },
+    { "id": "p2", "team": "Orange", "color": "#F28C28", "players": ["Dozza", "Ethan"] },
+    { "id": "p3", "team": "Green", "color": "#2E9E4A", "players": ["Zac", "Josh"] },
+    { "id": "p4", "team": "Yellow", "color": "#F5D03B", "players": ["Menachem", "Sam"] },
+    { "id": "p5", "team": "Pink", "color": "#E85D8A", "players": ["Corney", "Davy"] },
+    { "id": "p6", "team": "Purple", "color": "#8A4FBF", "players": ["Davis", "Natan"] },
+    { "id": "p7", "team": "Blue", "color": "#2F7FC1", "players": ["Gadi", "Tal"] }
   ],
   "penalties": { "spill": 1, "loo": 1, "noFinish": 2 },
   "holes": [

@@ -90,3 +90,5 @@ h1,h2,h3,p{margin:0}
 @keyframes hop{50%{transform:translateY(-6px)}}
 .hop{animation:hop .9s steps(2) infinite}
 @media (prefers-reduced-motion:reduce){.curtain.run .cols i,.curtain.run .mascot,.wob,.hop{animation:none}.curtain.run{display:none}}
+.chip{display:inline-block;flex:none;border:2px solid var(--ink);vertical-align:middle}
+.pair b{display:flex;align-items:center;gap:6px}

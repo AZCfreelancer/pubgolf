@@ -22,6 +22,7 @@
   const H = () => S.course.holes;
   const pairOf = (id) => S.course.pairs.find((p) => p.id === id);
   const pairName = (p) => p.players.join(' & ');
+  const chip = (p, sz = 14) => p.color ? `<i class="chip" style="width:${sz}px;height:${sz}px;background:${esc(p.color)}" aria-hidden="true"></i>` : '';
   const rec = (pid, n) => (S.scores[pid] && S.scores[pid].holes[String(n)]) || null;
   const fmt = (d) => (d === 0 ? 'E' : d > 0 ? '+' + d : String(d));
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -163,7 +164,7 @@
     <div class="panel px" style="margin:-24px 16px 24px;position:relative">
       <div style="display:flex;flex-direction:column;gap:12px"><h1 class="h1">PUB GOLF</h1><p class="body">${esc(S.course.title)} · 9 holes</p></div>
       <span class="lbl">TAP YOUR PAIR</span>
-      <div class="grid2">${S.course.pairs.map((p, i) => `<button class="pair ${pick === p.id ? 'on' : ''}" data-act="pick" data-id="${p.id}" aria-pressed="${pick === p.id}"><b>PAIR ${i + 1}</b><span>${esc(pairName(p))}</span></button>`).join('')}</div>
+      <div class="grid2">${S.course.pairs.map((p, i) => `<button class="pair ${pick === p.id ? 'on' : ''}" data-act="pick" data-id="${p.id}" aria-pressed="${pick === p.id}"><b>${chip(p, 12)}${p.team ? esc(p.team.toUpperCase()) + ' TEAM' : 'PAIR ' + (i + 1)}</b><span>${esc(pairName(p))}</span></button>`).join('')}</div>
       <button class="cta ${pick ? '' : 'off'}" data-act="teeoff" ${pick ? '' : 'disabled'}>TEE OFF ▶</button>
       <p class="body muted" style="text-align:center;font-size:18px">One phone per pair logs both of you. No typing, no password.</p>
       ${S.code ? '' : '<p class="body" style="text-align:center;font-size:18px;color:#8A2518">Heads up: open the app from the QR code, or scores won\'t save.</p>'}
@@ -178,7 +179,7 @@
     if (h.n === cur) cta = `<button class="cta" style="flex:1.3" data-act="start" data-n="${h.n}">START HOLE ▶</button>`;
     else if (done) cta = `<button class="cta" style="flex:1.3" data-act="edit" data-n="${h.n}">EDIT SCORE</button>`;
     else cta = `<button class="cta gold" style="flex:1.3" data-act="peek" data-n="${h.n}">CHALLENGE</button>`;
-    return `<header class="bar"><span class="t">${cur ? `HOLE ${cur}/9` : 'FINISHED!'}</span><span style="font-size:22px">${esc(pairName(p))}</span><span class="badge">${st.thru ? fmt(st.diff) : 'E'}</span></header>
+    return `<header class="bar"><span class="t">${cur ? `HOLE ${cur}/9` : 'FINISHED!'}</span><span style="font-size:22px;display:flex;align-items:center;gap:8px">${chip(p)}${esc(pairName(p))}</span><span class="badge">${st.thru ? fmt(st.diff) : 'E'}</span></header>
       <div class="map">${mapSvg(cur)}<span class="hint">TAP A HOLE</span>
         ${H().map((x, i) => `<button class="hit ${i === S.sel ? 'sel' : ''}" style="left:${NODES[i][0] / 3.9}%;top:${NODES[i][1] / 5.2}%" data-act="sel" data-i="${i}" aria-label="Hole ${x.n}, ${esc(x.bar)}"></button>`).join('')}
       </div>
@@ -251,7 +252,7 @@
     const list = rows.map((r, i) => {
       const key = r.s.thru ? r.s.diff + '/' + r.s.thru : 'none';
       if (key !== prev) { rank = i + 1; prev = key; }
-      return `<li class="${r.x.id === S.pair ? 'me' : ''}"><span class="pf" style="font-size:10px">${r.s.thru ? rank : '–'}</span><span>${r.x.id === S.pair ? '<b>' + esc(pairName(r.x)) + '</b> · you' : esc(pairName(r.x))}</span><span class="muted">thru ${r.s.thru}</span><span class="pf" style="font-size:10px;text-align:right">${r.s.thru ? fmt(r.s.diff) : '–'}</span></li>`;
+      return `<li class="${r.x.id === S.pair ? 'me' : ''}"><span class="pf" style="font-size:10px">${r.s.thru ? rank : '–'}</span><span style="display:flex;align-items:center;gap:6px">${chip(r.x, 12)}${r.x.id === S.pair ? '<b>' + esc(pairName(r.x)) + '</b> · you' : esc(pairName(r.x))}</span><span class="muted">thru ${r.s.thru}</span><span class="pf" style="font-size:10px;text-align:right">${r.s.thru ? fmt(r.s.diff) : '–'}</span></li>`;
     }).join('');
     let a = 0, b = 0;
     const body = H().map((h) => {
@@ -265,7 +266,7 @@
       <main class="main" style="gap:18px">
         <section class="panel px board" style="padding:12px 6px;gap:6px"><h2 class="lbl" style="margin:0 8px">PAIR STANDINGS · LIVE</h2>
           <p class="body muted" style="margin:4px 8px 6px;font-size:17px">Thru = holes played · E = even, right on par · +2 = 2 strokes over par</p><ol>${list}</ol></section>
-        <section class="panel px" style="padding:12px 6px;gap:6px"><h2 class="lbl" style="margin:0 8px">${esc(pairName(p).toUpperCase())} · STROKES</h2>
+        <section class="panel px" style="padding:12px 6px;gap:6px"><h2 class="lbl" style="margin:0 8px;display:flex;align-items:center;gap:8px">${chip(p, 12)}${esc(pairName(p).toUpperCase())} · STROKES</h2>
           <table class="sc"><thead><tr><th scope="col" style="width:10%">#</th><th scope="col" style="width:48%;text-align:left">BAR</th><th scope="col" style="width:12%">PAR</th><th scope="col" style="width:15%">${esc(p.players[0].slice(0, 6).toUpperCase())}</th><th scope="col" style="width:15%">${esc(p.players[1].slice(0, 6).toUpperCase())}</th></tr></thead>
           <tbody>${body}</tbody><tfoot><tr><th scope="row" class="pf" style="font-size:8px;text-align:left">TOT</th><td style="text-align:left">Thru ${st.thru}</td><td>${parTot}</td><td>${a}</td><td>${b}</td></tr></tfoot></table>
           <p class="body muted" style="margin:6px 8px 0;font-size:17px">Tap a played bar to fix its score.</p></section>
