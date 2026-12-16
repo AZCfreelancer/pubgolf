@@ -3,8 +3,8 @@
   "pairs": [
     {
       "id": "p1",
-      "team": "Pink",
-      "color": "#E85D8A",
+      "team": "Green",
+      "color": "#2E9E4A",
       "players": [
         "Dovid",
         "Jonah"
@@ -12,8 +12,8 @@
     },
     {
       "id": "p2",
-      "team": "Yellow",
-      "color": "#F5D03B",
+      "team": "Red",
+      "color": "#D9412B",
       "players": [
         "Dozza",
         "Ethan"
@@ -21,8 +21,8 @@
     },
     {
       "id": "p3",
-      "team": "Blue",
-      "color": "#2F7FC1",
+      "team": "Purple",
+      "color": "#8A4FBF",
       "players": [
         "Zac",
         "Josh"
@@ -30,8 +30,8 @@
     },
     {
       "id": "p4",
-      "team": "Orange",
-      "color": "#F28C28",
+      "team": "Yellow",
+      "color": "#F5D03B",
       "players": [
         "Menachem",
         "Sam"
@@ -39,8 +39,8 @@
     },
     {
       "id": "p5",
-      "team": "Purple",
-      "color": "#8A4FBF",
+      "team": "Pink",
+      "color": "#E85D8A",
       "players": [
         "Corney",
         "Davy"
@@ -48,8 +48,8 @@
     },
     {
       "id": "p6",
-      "team": "Red",
-      "color": "#D9412B",
+      "team": "White",
+      "color": "#FFFFFF",
       "players": [
         "Davis",
         "Natan"
@@ -57,8 +57,8 @@
     },
     {
       "id": "p7",
-      "team": "Green",
-      "color": "#2E9E4A",
+      "team": "Blue",
+      "color": "#2F7FC1",
       "players": [
         "Gadi",
         "Tal"
