@@ -112,9 +112,9 @@
       "drink": "Cocktail",
       "par": 3,
       "challenge": {
-        "name": "Posh",
-        "rule": "Pinky out, swirl and sniff before every sip.",
-        "fail": "+1 if caught",
+        "name": "Straw only",
+        "rule": "The whole cocktail goes through a straw. No tipping the glass, no taking the straw out.",
+        "fail": "+1 each time",
         "step": 1
       }
     },
@@ -128,9 +128,9 @@
       "drink": "Wine",
       "par": 3,
       "challenge": {
-        "name": "No first names",
-        "rule": "Nobody says anyone's first name at this bar.",
-        "fail": "+1 per name",
+        "name": "Rock paper scissors",
+        "rule": "Best of 3 against the pair below you on the board, played over dinner.",
+        "fail": "+1 each for the losing pair",
         "step": 1
       }
     },
@@ -190,9 +190,9 @@
       "drink": "Guinness",
       "par": 2,
       "challenge": {
-        "name": "Flamingo",
-        "rule": "Stand on one leg for every sip.",
-        "fail": "+1 per foot down",
+        "name": "Fore! + new names",
+        "rule": "Anyone can shout FORE! at any time and everyone ducks; last one down pays. And no usual names: call each other anything but what you normally do.",
+        "fail": "+1 for last down, +1 per usual name",
         "step": 1
       }
     },
