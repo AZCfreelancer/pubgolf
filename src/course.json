@@ -91,7 +91,7 @@
     {
       "n": 2,
       "bar": "Little Prague Bar",
-      "station": "The Prague Fairway",
+      "station": "Czech Your Swing",
       "address": "Ben Yehuda St 148",
       "lat": 32.085987,
       "lng": 34.772965,
@@ -109,7 +109,7 @@
       "bar": "Dizzy Frishdon",
       "station": "Dizzy's Dogleg",
       "address": "Dizengoff St 121",
-      "drink": "Wine",
+      "drink": "Cocktail",
       "par": 3,
       "challenge": {
         "name": "Posh",
@@ -121,7 +121,7 @@
     {
       "n": 4,
       "bar": "Jonah's",
-      "station": "Jonah's Water Hazard",
+      "station": "Jovial Jonah's",
       "address": "Byron St 15",
       "lat": 32.0838491,
       "lng": 34.7725638,
@@ -157,8 +157,8 @@
       "address": "Shlomo HaMelekh St 38",
       "lat": 32.0794463,
       "lng": 34.7771433,
-      "drink": "Shot",
-      "par": 1,
+      "drink": "Pint",
+      "par": 3,
       "challenge": {
         "name": "Accent order",
         "rule": "Order your round in an accent the pair below you on the board picks.",
@@ -173,7 +173,7 @@
       "address": "Frishman St 78",
       "lat": 32.0794674,
       "lng": 34.7778875,
-      "drink": "Pint",
+      "drink": "Punch",
       "par": 3,
       "challenge": {
         "name": "Birthday chug",
@@ -187,8 +187,8 @@
       "bar": "Molly Bloom's",
       "station": "Molly's Mulligan",
       "address": "HaYarkon St 100",
-      "drink": "Cocktail",
-      "par": 3,
+      "drink": "Guinness",
+      "par": 2,
       "challenge": {
         "name": "Flamingo",
         "rule": "Stand on one leg for every sip.",
@@ -201,8 +201,8 @@
       "bar": "Salon Berlin",
       "station": "The Berlin Clubhouse",
       "address": "Najara St 15",
-      "drink": "Pint",
-      "par": 4,
+      "drink": "Shot",
+      "par": 1,
       "challenge": {
         "name": "Dare card",
         "rule": "The pair leading the board sets you one small dare first.",
