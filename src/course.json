@@ -177,7 +177,7 @@
       "par": 3,
       "challenge": {
         "name": "Birthday chug",
-        "rule": "HEAD2HEAD with team below you on leaderboard. Pair to finish pint each last, loses",
+        "rule": "HEAD2HEAD with team below you on leaderboard. Pair to finish your punch each last, loses",
         "fail": "+2 for slowest team",
         "step": 2
       }
