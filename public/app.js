@@ -257,7 +257,7 @@
     const total = both ? playerStrokes(d.players[0], h) + playerStrokes(d.players[1], h) : 0;
     const pen = S.course.penalties;
     const pens = [['spill', 'Spill', pen.spill], ['loo', 'Loo', pen.loo], ['noFinish', 'No finish', pen.noFinish]];
-    const missing = p.players[logged(d.players[0]) ? 1 : 0];
+    const mi = logged(pl) ? 1 - w : w; // whose sips still need logging
     return `<header class="bar"><button class="linkbtn" data-act="nav" data-to="map">◀ MAP</button><span style="font-size:22px">Hole ${h.n} · ${esc(h.bar)}</span><span class="badge">PAR ${h.par}</span></header>
       <main class="main">
         <div class="grid2" role="group" aria-label="Whose sips you are logging">${p.players.map((nm, i) => `<button class="tab ${w === i ? 'on' : ''}" data-act="who" data-i="${i}" aria-pressed="${w === i}">${esc(nm.toUpperCase())} · ${show(i)}</button>`).join('')}</div>
@@ -272,11 +272,9 @@
           ${pens.map(([k, l, v]) => `<button class="pen ${pl[k] ? 'on' : ''}" data-act="pen" data-k="${k}" aria-pressed="${pl[k]}"><b>+${v}</b><span>${l}</span></button>`).join('')}
           <button class="pen ${pl.challenge ? 'on' : ''}" data-act="chal" aria-label="Challenge penalty, tap to add"><b>+${pl.challenge * h.challenge.step || h.challenge.step}</b><span>${pl.challenge ? 'Challenge ×' + pl.challenge : 'Challenge'}</span></button>
         </div>
-        <div style="display:flex;flex-direction:column;gap:6px"><label for="note" class="lbl onmap" style="font-size:9px">NOTE FOR THIS HOLE</label>
-          <input id="note" class="field" data-bind="note" maxlength="200" placeholder="Optional, e.g. 'Jonah said a name, twice'" value="${esc(d.note)}"></div>
         <div style="flex:1"></div>
         <p class="body onmap" style="text-align:center">${esc(p.players[0])} ${show(0)} + ${esc(p.players[1])} ${show(1)}${both ? ` = ${total} (${fmt(total - h.par * 2)})` : ''}</p>
-        <button class="cta ${both ? '' : 'off'}" data-act="save" ${both ? '' : 'disabled'}>${both ? 'SAVE PAIR SCORE' : 'NOW LOG ' + esc(missing.toUpperCase())}</button>
+        ${both ? '<button class="cta" data-act="save">SAVE PAIR SCORE</button>' : mi === w ? `<button class="cta off" disabled>LOG ${esc(p.players[w].toUpperCase())}'S SIPS</button>` : `<button class="cta gold" data-act="who" data-i="${mi}">NOW LOG ${esc(p.players[mi].toUpperCase())} ▶</button>`}
       </main>`;
   }
 
