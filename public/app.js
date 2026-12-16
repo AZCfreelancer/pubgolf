@@ -82,6 +82,8 @@
       S.scores[pid] = S.scores[pid] || { holes: {} };
       Object.entries(holes).forEach(([n, r]) => {
         const sv = S.scores[pid].holes[n];
+        // The server can lag for about a minute. A save older than that which the server no longer has was wiped on purpose.
+        if (!sv && Date.now() - Date.parse(r.at) > 5 * 60 * 1000) { delete holes[n]; LS.setItem('pg_mine', JSON.stringify(S.mine)); return; }
         if (!sv || String(sv.at) < String(r.at)) S.scores[pid].holes[n] = r;
       });
     });

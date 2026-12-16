@@ -65,9 +65,21 @@ Then run `npx wrangler deploy` again.
 
 ## Before the night: clear test scores
 
+Mac/Linux:
+
 ```sh
 for p in p1 p2 p3 p4 p5 p6 p7; do npx wrangler kv key delete --binding SCORES "pair:$p" --remote; done
 ```
+
+Windows PowerShell:
+
+```powershell
+1..7 | ForEach-Object { npx wrangler kv key delete --binding SCORES "pair:p$_" --remote }
+```
+
+Check it worked: `npx wrangler kv key list --binding SCORES --remote` should print `[]`.
+
+Any phone that tested the app will pick up the empty board by itself. It also still remembers which pair it was: tap SWITCH PAIR on the Score screen, or clear the site's data in the browser.
 
 ## Run it locally
 
