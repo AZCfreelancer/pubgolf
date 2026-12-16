@@ -30,6 +30,10 @@ npx wrangler secret put EVENT_CODE          # the name stays EVENT_CODE; type yo
 
 **Custom domain (optional):** Cloudflare dashboard → Workers & Pages → pubgolf → Settings → Domains & Routes → Add → Custom domain, e.g. `golf.yourdomain.com`.
 
+## Event code (optional)
+
+It's a hobby app, so the code is optional. With no `EVENT_CODE` secret set, anyone with the link can save scores and nobody is ever asked for a code. To turn it off after setting one: `npx wrangler secret delete EVENT_CODE`.
+
 ## The QR code for the night
 
 Players open the app from this link, which carries the event code:

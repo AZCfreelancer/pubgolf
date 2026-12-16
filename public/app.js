@@ -60,6 +60,7 @@
       const d = await r.json();
       S.course = d.course;
       S.scores = d.scores;
+      S.needsCode = d.needsCode !== false;
       applyPending();
       return true;
     } catch (e) { return false; }
@@ -171,7 +172,7 @@
       <div class="grid2">${S.course.pairs.map((p, i) => `<button class="pair ${pick === p.id ? 'on' : ''}" data-act="pick" data-id="${p.id}" aria-pressed="${pick === p.id}"><b>${chip(p, 12)}${p.team ? esc(p.team.toUpperCase()) + ' TEAM' : 'PAIR ' + (i + 1)}</b><span>${esc(pairName(p))}</span></button>`).join('')}</div>
       <button class="cta ${pick ? '' : 'off'}" data-act="teeoff" ${pick ? '' : 'disabled'}>TEE OFF ▶</button>
       <p class="body muted" style="text-align:center;font-size:18px">One phone per pair logs both of you. No typing, no password.</p>
-      ${S.code ? '' : '<p class="body" style="text-align:center;font-size:18px;color:#8A2518">Heads up: open the app from the QR code, or scores won\'t save.</p>'}
+      ${S.code || !S.needsCode ? '' : '<p class="body" style="text-align:center;font-size:18px;color:#8A2518">Heads up: open the app from the QR code, or scores won\'t save.</p>'}
     </div>`;
   }
 

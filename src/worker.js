@@ -78,7 +78,7 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     if (url.pathname === '/api/state' && request.method === 'GET') {
-      return json({ course, scores: await readScores(env), now: new Date().toISOString() });
+      return json({ course, scores: await readScores(env), needsCode: !!env.EVENT_CODE, now: new Date().toISOString() });
     }
     if (url.pathname === '/api/score' && request.method === 'POST') {
       return saveScore(request, env);
