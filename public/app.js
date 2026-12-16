@@ -189,8 +189,8 @@
         ${H().map((x, i) => `<button class="hit ${i === S.sel ? 'sel' : ''}" style="left:${NODES[i][0] / 3.9}%;top:${NODES[i][1] / 5.2}%" data-act="sel" data-i="${i}" aria-label="Hole ${x.n}, ${esc(x.bar)}"></button>`).join('')}
       </div>
       <section class="sheet px">
-        <div class="row"><h2 class="h2">HOLE ${h.n} · ${esc(h.bar.toUpperCase())}</h2><span class="par">PAR ${h.par}</span></div>
-        <p class="body">${esc(h.drink)} · ${esc(h.address)}<br>${status} · challenge: ${esc(h.challenge.name.toLowerCase())}</p>
+        <div class="row"><h2 class="h2">HOLE ${h.n} · ${esc((h.station || h.bar).toUpperCase())}</h2><span class="par">PAR ${h.par}</span></div>
+        <p class="body">${esc(h.bar)} · ${esc(h.address)} · ${esc(h.drink)}<br>${status} · challenge: ${esc(h.challenge.name.toLowerCase())}</p>
         <div style="display:flex;gap:10px;margin-top:4px">${dirBtn(h)}${cta}</div>
       </section>
       <div style="flex:1"></div>${nav('map')}`;
@@ -202,7 +202,7 @@
       <main class="main">
         <section class="panel px" style="flex-direction:row;align-items:center;gap:16px">${glass(h.drink, 70, 98)}
           <div style="display:flex;flex-direction:column;gap:10px"><span class="lbl muted" style="font-size:9px">${here ? "YOU'VE REACHED" : 'COMING UP'} · ${esc(h.address.toUpperCase())}</span>
-          <h1 class="h2" style="font-size:17px">${esc(h.bar.toUpperCase())}</h1><p class="body" style="font-size:24px">Order: ${h.drink === 'Wine' ? 'a glass of wine' : 'a ' + esc(h.drink.toLowerCase())}</p><p class="body muted">Par ${h.par}</p></div></section>
+          <h1 class="h2" style="font-size:17px">${esc((h.station || h.bar).toUpperCase())}</h1><p class="body" style="font-size:22px">${esc(h.bar)}</p><p class="body" style="font-size:24px">Order: ${h.drink === 'Wine' ? 'a glass of wine' : 'a ' + esc(h.drink.toLowerCase())}</p><p class="body muted">Par ${h.par}</p></div></section>
         <section style="background:var(--red);color:#fff;padding:16px;border:4px solid var(--ink);box-shadow:0 8px 0 var(--red-d);display:flex;flex-direction:column;gap:10px;margin-bottom:8px">
           <span class="lbl" style="color:var(--gold)">HOLE ${h.n} CHALLENGE</span><h2 class="pf" style="font-size:20px;line-height:1.3">${esc(h.challenge.name.toUpperCase())}</h2>
           <p class="body" style="font-size:24px">${esc(h.challenge.rule)}</p><p class="body" style="color:#FFE08A">Fail: ${esc(h.challenge.fail)}. The other pairs are the referees.</p></section>

@@ -75,6 +75,7 @@
     {
       "n": 1,
       "bar": "The Hostel",
+      "station": "The Tee Box",
       "address": "Ben Yehuda St 169",
       "lat": 32.0894774,
       "lng": 34.7736684,
@@ -89,7 +90,8 @@
     },
     {
       "n": 2,
-      "bar": "Prague Bar",
+      "bar": "Little Prague Bar",
+      "station": "The Prague Fairway",
       "address": "Ben Yehuda St 148",
       "lat": 32.085987,
       "lng": 34.772965,
@@ -104,7 +106,22 @@
     },
     {
       "n": 3,
+      "bar": "Dizzy Frishdon",
+      "station": "Dizzy's Dogleg",
+      "address": "Dizengoff St 121",
+      "drink": "Wine",
+      "par": 3,
+      "challenge": {
+        "name": "Posh",
+        "rule": "Pinky out, swirl and sniff before every sip.",
+        "fail": "+1 if caught",
+        "step": 1
+      }
+    },
+    {
+      "n": 4,
       "bar": "Jonah's",
+      "station": "Jonah's Water Hazard",
       "address": "Byron St 15",
       "lat": 32.0838491,
       "lng": 34.7725638,
@@ -118,21 +135,9 @@
       }
     },
     {
-      "n": 4,
-      "bar": "Dizzi's",
-      "address": "Address TBC",
-      "drink": "Wine",
-      "par": 3,
-      "challenge": {
-        "name": "Posh",
-        "rule": "Pinky out, swirl and sniff before every sip.",
-        "fail": "+1 if caught",
-        "step": 1
-      }
-    },
-    {
       "n": 5,
       "bar": "Zaccy G's",
+      "station": "Zaccy G's Putting Green",
       "address": "Weisel St 20",
       "lat": 32.084574,
       "lng": 34.7780961,
@@ -147,7 +152,8 @@
     },
     {
       "n": 6,
-      "bar": "Fosters",
+      "bar": "Foster Bar",
+      "station": "Fore-sters",
       "address": "Shlomo HaMelekh St 38",
       "lat": 32.0794463,
       "lng": 34.7771433,
@@ -163,6 +169,7 @@
     {
       "n": 7,
       "bar": "Sam's",
+      "station": "Brummer's Birdie",
       "address": "Frishman St 78",
       "lat": 32.0794674,
       "lng": 34.7778875,
@@ -177,8 +184,9 @@
     },
     {
       "n": 8,
-      "bar": "Bar 51",
-      "address": "HaYarkon St 59",
+      "bar": "Molly Bloom's",
+      "station": "Molly's Mulligan",
+      "address": "HaYarkon St 100",
       "drink": "Cocktail",
       "par": 3,
       "challenge": {
@@ -191,6 +199,7 @@
     {
       "n": 9,
       "bar": "Salon Berlin",
+      "station": "The Berlin Clubhouse",
       "address": "Najara St 15",
       "drink": "Pint",
       "par": 4,
