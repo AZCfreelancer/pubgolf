@@ -21,12 +21,16 @@
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const H = () => S.course.holes;
   const pairOf = (id) => S.course.pairs.find((p) => p.id === id);
-  const pairName = (p) => p.players.join(' & ');
+  const pairName = (p) => p.players.join(' & ') + (p.nick ? ` (${p.nick})` : '');
   const chip = (p, sz = 14) => p.color ? `<i class="chip" style="width:${sz}px;height:${sz}px;background:${esc(p.color)}" aria-hidden="true"></i>` : '';
   const rec = (pid, n) => (S.scores[pid] && S.scores[pid].holes[String(n)]) || null;
   const fmt = (d) => (d === 0 ? 'E' : d > 0 ? '+' + d : String(d));
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const dirUrl = (h) => `https://www.google.com/maps/dir/?api=1&destination=${h.lat},${h.lng}&travelmode=walking`;
+  const dirUrl = (h) => {
+    const dest = h.lat ? `${h.lat},${h.lng}` : (h.address && !/tbc/i.test(h.address) ? encodeURIComponent(`${h.bar}, ${h.address}, Tel Aviv`) : null);
+    return dest ? `https://www.google.com/maps/dir/?api=1&destination=${dest}&travelmode=walking` : null;
+  };
+  const dirBtn = (h, style = '') => { const u = dirUrl(h); return u ? `<a class="ghost" style="${style}" href="${u}" target="_blank" rel="noopener">DIRECTIONS</a>` : `<span class="ghost" style="${style};opacity:.5">NO PIN YET</span>`; };
 
   function stats(pid) {
     let thru = 0, strokes = 0, par = 0;
@@ -186,7 +190,7 @@
       <section class="sheet px">
         <div class="row"><h2 class="h2">HOLE ${h.n} · ${esc(h.bar.toUpperCase())}</h2><span class="par">PAR ${h.par}</span></div>
         <p class="body">${esc(h.drink)} · ${esc(h.address)}<br>${status} · challenge: ${esc(h.challenge.name.toLowerCase())}</p>
-        <div style="display:flex;gap:10px;margin-top:4px"><a class="ghost" href="${dirUrl(h)}" target="_blank" rel="noopener">DIRECTIONS</a>${cta}</div>
+        <div style="display:flex;gap:10px;margin-top:4px">${dirBtn(h)}${cta}</div>
       </section>
       <div style="flex:1"></div>${nav('map')}`;
   }
@@ -203,7 +207,7 @@
           <p class="body" style="font-size:24px">${esc(h.challenge.rule)}</p><p class="body" style="color:#FFE08A">Fail: ${esc(h.challenge.fail)}. The other pairs are the referees.</p></section>
         <div style="flex:1"></div>
         ${here ? `<button class="cta gold" data-act="ready">I'M READY ▶</button>` : `<button class="cta gold" data-act="nav" data-to="map">BACK TO MAP</button>`}
-        <a class="ghost" style="flex:none;margin-top:6px" href="${dirUrl(h)}" target="_blank" rel="noopener">DIRECTIONS</a>
+        ${dirBtn(h, 'flex:none;margin-top:6px')}
       </main>`;
   }
 
@@ -293,6 +297,12 @@
       S.scores[S.pair] = S.scores[S.pair] || { holes: {} };
       S.scores[S.pair].holes[String(d.n)] = r;
     } catch (e) {
+      if (e.status === 401) {
+        S.busy = false;
+        const c = window.prompt('Enter the event code (it is in the QR link, after ?k=)');
+        if (c && c.trim()) { S.code = c.trim(); LS.setItem('pg_code', S.code); return save(); }
+        toast('Scores need the event code. Scan the QR code again.'); return;
+      }
       if (e.status) { S.busy = false; toast(e.message); return; }
       S.pending = S.pending.filter((x) => !(x.pair === item.pair && x.hole === item.hole)).concat(item);
       LS.setItem('pg_pending', JSON.stringify(S.pending));

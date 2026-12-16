@@ -1,33 +1,205 @@
 {
   "title": "Aaron's Birthday Open",
   "pairs": [
-    { "id": "p1", "team": "Pink", "color": "#E85D8A", "players": ["Dovid", "Jonah"] },
-    { "id": "p2", "team": "Yellow", "color": "#F5D03B", "players": ["Dozza", "Ethan"] },
-    { "id": "p3", "team": "Blue", "color": "#2F7FC1", "players": ["Zac", "Josh"] },
-    { "id": "p4", "team": "Orange", "color": "#F28C28", "players": ["Menachem", "Sam"] },
-    { "id": "p5", "team": "Purple", "color": "#8A4FBF", "players": ["Corney", "Davy"] },
-    { "id": "p6", "team": "Red", "color": "#D9412B", "players": ["Davis", "Natan"] },
-    { "id": "p7", "team": "Green", "color": "#2E9E4A", "players": ["Gadi", "Tal"] }
+    {
+      "id": "p1",
+      "team": "Pink",
+      "color": "#E85D8A",
+      "players": [
+        "Dovid",
+        "Jonah"
+      ]
+    },
+    {
+      "id": "p2",
+      "team": "Yellow",
+      "color": "#F5D03B",
+      "players": [
+        "Dozza",
+        "Ethan"
+      ]
+    },
+    {
+      "id": "p3",
+      "team": "Blue",
+      "color": "#2F7FC1",
+      "players": [
+        "Zac",
+        "Josh"
+      ]
+    },
+    {
+      "id": "p4",
+      "team": "Orange",
+      "color": "#F28C28",
+      "players": [
+        "Menachem",
+        "Sam"
+      ]
+    },
+    {
+      "id": "p5",
+      "team": "Purple",
+      "color": "#8A4FBF",
+      "players": [
+        "Corney",
+        "Davy"
+      ]
+    },
+    {
+      "id": "p6",
+      "team": "Red",
+      "color": "#D9412B",
+      "players": [
+        "Davis",
+        "Natan"
+      ]
+    },
+    {
+      "id": "p7",
+      "team": "Green",
+      "color": "#2E9E4A",
+      "players": [
+        "Gadi",
+        "Tal"
+      ],
+      "nick": "Dicker"
+    }
   ],
-  "penalties": { "spill": 1, "loo": 1, "noFinish": 2 },
+  "penalties": {
+    "spill": 1,
+    "loo": 1,
+    "noFinish": 2
+  },
   "holes": [
-    { "n": 1, "bar": "The Hostel", "address": "Ben Yehuda St 169", "lat": 32.0894774, "lng": 34.7736684, "drink": "Pint", "par": 4,
-      "challenge": { "name": "Wrong hand", "rule": "Every sip with your weaker hand. Your partner watches you.", "fail": "+1 per slip", "step": 1 } },
-    { "n": 2, "bar": "Jasper Johns", "address": "Dizengoff St 190", "lat": 32.0855519, "lng": 34.7747463, "drink": "Wine", "par": 3,
-      "challenge": { "name": "Posh", "rule": "Pinky out, swirl and sniff before every sip.", "fail": "+1 if caught", "step": 1 } },
-    { "n": 3, "bar": "Prague Bar", "address": "Ben Yehuda St 148", "lat": 32.085987, "lng": 34.772965, "drink": "Pint", "par": 4,
-      "challenge": { "name": "Arm in arm", "rule": "Link arms with your partner and drink it together.", "fail": "+1 each if out of sync", "step": 1 } },
-    { "n": 4, "bar": "Jonah's", "address": "Byron St 15", "lat": 32.0838491, "lng": 34.7725638, "drink": "Wine", "par": 3,
-      "challenge": { "name": "No first names", "rule": "Nobody says anyone's first name at this bar.", "fail": "+1 per name", "step": 1 } },
-    { "n": 5, "bar": "Zaccy G's", "address": "Weisel St 20", "lat": 32.084574, "lng": 34.7780961, "drink": "Shot", "par": 1,
-      "challenge": { "name": "No hands", "rule": "Shot goes on the bar. Hands behind your back, drink it with your mouth only.", "fail": "+1 if a hand touches the glass", "step": 1 } },
-    { "n": 6, "bar": "Natan's", "address": "J. L. Gordon St 74", "lat": 32.0809385, "lng": 34.7778222, "drink": "Cocktail", "par": 3,
-      "challenge": { "name": "Flamingo", "rule": "Stand on one leg for every sip.", "fail": "+1 per foot down", "step": 1 } },
-    { "n": 7, "bar": "Fosters", "address": "Shlomo HaMelekh St 38", "lat": 32.0794463, "lng": 34.7771433, "drink": "Shot", "par": 1,
-      "challenge": { "name": "Accent order", "rule": "Order your round in an accent the pair below you on the board picks.", "fail": "+1 if you break it", "step": 1 } },
-    { "n": 8, "bar": "Branca Bar", "address": "Zamenhoff St 26", "lat": 32.0773019, "lng": 34.777506, "drink": "Pint", "par": 4,
-      "challenge": { "name": "Dare card", "rule": "The pair leading the board sets you one small dare first.", "fail": "+2 if you refuse", "step": 2 } },
-    { "n": 9, "bar": "Sam's", "address": "Frishman St 78", "lat": 32.0794674, "lng": 34.7778875, "drink": "Pint", "par": 3,
-      "challenge": { "name": "Birthday chug", "rule": "HEAD2HEAD with team below you on leaderboard. Pair to finish pint each last, loses", "fail": "+2 for slowest team", "step": 2 } }
+    {
+      "n": 1,
+      "bar": "The Hostel",
+      "address": "Ben Yehuda St 169",
+      "lat": 32.0894774,
+      "lng": 34.7736684,
+      "drink": "Pint",
+      "par": 4,
+      "challenge": {
+        "name": "Wrong hand",
+        "rule": "Every sip with your weaker hand. Your partner watches you.",
+        "fail": "+1 per slip",
+        "step": 1
+      }
+    },
+    {
+      "n": 2,
+      "bar": "Prague Bar",
+      "address": "Ben Yehuda St 148",
+      "lat": 32.085987,
+      "lng": 34.772965,
+      "drink": "Pint",
+      "par": 4,
+      "challenge": {
+        "name": "Arm in arm",
+        "rule": "Link arms with your partner and drink it together.",
+        "fail": "+1 each if out of sync",
+        "step": 1
+      }
+    },
+    {
+      "n": 3,
+      "bar": "Jonah's",
+      "address": "Byron St 15",
+      "lat": 32.0838491,
+      "lng": 34.7725638,
+      "drink": "Wine",
+      "par": 3,
+      "challenge": {
+        "name": "No first names",
+        "rule": "Nobody says anyone's first name at this bar.",
+        "fail": "+1 per name",
+        "step": 1
+      }
+    },
+    {
+      "n": 4,
+      "bar": "Dizzi's",
+      "address": "Address TBC",
+      "drink": "Wine",
+      "par": 3,
+      "challenge": {
+        "name": "Posh",
+        "rule": "Pinky out, swirl and sniff before every sip.",
+        "fail": "+1 if caught",
+        "step": 1
+      }
+    },
+    {
+      "n": 5,
+      "bar": "Zaccy G's",
+      "address": "Weisel St 20",
+      "lat": 32.084574,
+      "lng": 34.7780961,
+      "drink": "Shot",
+      "par": 1,
+      "challenge": {
+        "name": "No hands",
+        "rule": "Shot goes on the bar. Hands behind your back, drink it with your mouth only.",
+        "fail": "+1 if a hand touches the glass",
+        "step": 1
+      }
+    },
+    {
+      "n": 6,
+      "bar": "Fosters",
+      "address": "Shlomo HaMelekh St 38",
+      "lat": 32.0794463,
+      "lng": 34.7771433,
+      "drink": "Shot",
+      "par": 1,
+      "challenge": {
+        "name": "Accent order",
+        "rule": "Order your round in an accent the pair below you on the board picks.",
+        "fail": "+1 if you break it",
+        "step": 1
+      }
+    },
+    {
+      "n": 7,
+      "bar": "Sam's",
+      "address": "Frishman St 78",
+      "lat": 32.0794674,
+      "lng": 34.7778875,
+      "drink": "Pint",
+      "par": 3,
+      "challenge": {
+        "name": "Birthday chug",
+        "rule": "HEAD2HEAD with team below you on leaderboard. Pair to finish pint each last, loses",
+        "fail": "+2 for slowest team",
+        "step": 2
+      }
+    },
+    {
+      "n": 8,
+      "bar": "Bar 51",
+      "address": "HaYarkon St 59",
+      "drink": "Cocktail",
+      "par": 3,
+      "challenge": {
+        "name": "Flamingo",
+        "rule": "Stand on one leg for every sip.",
+        "fail": "+1 per foot down",
+        "step": 1
+      }
+    },
+    {
+      "n": 9,
+      "bar": "Salon Berlin",
+      "address": "Najara St 15",
+      "drink": "Pint",
+      "par": 4,
+      "challenge": {
+        "name": "Dare card",
+        "rule": "The pair leading the board sets you one small dare first.",
+        "fail": "+2 if you refuse",
+        "step": 2
+      }
+    }
   ]
 }

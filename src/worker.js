@@ -41,7 +41,8 @@ async function readScores(env) {
 
 function codeOk(request, env) {
   if (!env.EVENT_CODE) return true; // no code set (local dev)
-  return request.headers.get('x-event-code') === env.EVENT_CODE;
+  const norm = (s) => String(s || '').trim().toLowerCase();
+  return norm(request.headers.get('x-event-code')) === norm(env.EVENT_CODE);
 }
 
 async function saveScore(request, env) {
