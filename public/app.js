@@ -6,7 +6,8 @@
   const S = {
     course: null, scores: {}, pair: LS.getItem('pg_pair'), code: LS.getItem('pg_code'),
     screen: 'join', sel: 0, hole: 1, draft: null, joinPick: null,
-    pending: JSON.parse(LS.getItem('pg_pending') || '[]'), busy: false,
+    pending: JSON.parse(LS.getItem('pg_pending') || '[]'), busy: false, saving: false,
+    mine: JSON.parse(LS.getItem('pg_mine') || '{}'), // this phone's own saves, in case the server lags
   };
 
   // Event code arrives in the QR link (?k=CODE). Keep it, then tidy the URL.
@@ -54,16 +55,44 @@
   }
 
   // ---------- data ----------
+  // fetch that gives up after a few seconds, so a bar with one bar of signal can't hang the app
+  function fetchT(url, opts = {}, ms = 8000) {
+    const ac = new AbortController(), t = setTimeout(() => ac.abort(), ms);
+    return fetch(url, { ...opts, signal: ac.signal }).finally(() => clearTimeout(t));
+  }
+  function useState(d) {
+    S.course = d.course;
+    S.scores = d.scores || {};
+    S.needsCode = d.needsCode !== false;
+    applyMine();
+    applyPending();
+  }
   async function load() {
     try {
-      const r = await fetch('/api/state', { cache: 'no-store' });
+      const r = await fetchT('/api/state', { cache: 'no-store' });
+      if (!r.ok) throw new Error('bad status');
       const d = await r.json();
-      S.course = d.course;
-      S.scores = d.scores;
-      S.needsCode = d.needsCode !== false;
-      applyPending();
+      useState(d);
+      LS.setItem('pg_state', JSON.stringify(d));
       return true;
     } catch (e) { return false; }
+  }
+  function applyMine() { // keep our own latest saves if the server copy is missing or older
+    Object.entries(S.mine).forEach(([pid, holes]) => {
+      S.scores[pid] = S.scores[pid] || { holes: {} };
+      Object.entries(holes).forEach(([n, r]) => {
+        const sv = S.scores[pid].holes[n];
+        if (!sv || String(sv.at) < String(r.at)) S.scores[pid].holes[n] = r;
+      });
+    });
+  }
+  function remember(pid, n, r) {
+    (S.mine[pid] = S.mine[pid] || {})[String(n)] = r;
+    LS.setItem('pg_mine', JSON.stringify(S.mine));
+  }
+  function keepDraft() {
+    if (S.draft) LS.setItem('pg_draft', JSON.stringify({ pair: S.pair, draft: S.draft }));
+    else LS.removeItem('pg_draft');
   }
   function applyPending() { // show unsynced saves locally
     S.pending.forEach((p) => {
@@ -72,7 +101,7 @@
     });
   }
   async function postScore(item) {
-    const r = await fetch('/api/score', {
+    const r = await fetchT('/api/score', {
       method: 'POST',
       headers: { 'content-type': 'application/json', 'x-event-code': S.code || '' },
       body: JSON.stringify({ pair: item.pair, hole: item.hole, players: item.players, note: item.note }),
@@ -85,12 +114,12 @@
     if (!S.pending.length) return;
     const left = [];
     for (const item of S.pending) {
-      try { await postScore(item); } catch (e) { if (!e.status) left.push(item); }
+      try { remember(item.pair, item.hole, await postScore(item)); } catch (e) { if (!e.status || e.status === 401) left.push(item); }
     }
     S.pending = left; LS.setItem('pg_pending', JSON.stringify(left));
   }
   async function poll() {
-    if (document.hidden || S.busy) return;
+    if (document.hidden || S.busy || S.saving) return;
     await flush();
     if (await load() && (S.screen === 'map' || S.screen === 'score')) render();
   }
@@ -259,7 +288,7 @@
     const list = rows.map((r, i) => {
       const key = r.s.thru ? r.s.diff + '/' + r.s.thru : 'none';
       if (key !== prev) { rank = i + 1; prev = key; }
-      return `<li class="${r.x.id === S.pair ? 'me' : ''}"><span class="pf" style="font-size:10px">${r.s.thru ? rank : '–'}</span><span style="display:flex;align-items:center;gap:6px">${chip(r.x, 12)}${r.x.id === S.pair ? '<b>' + esc(pairName(r.x)) + '</b> · you' : esc(pairName(r.x))}</span><span class="muted">thru ${r.s.thru}</span><span class="pf" style="font-size:10px;text-align:right">${r.s.thru ? fmt(r.s.diff) : '–'}</span></li>`;
+      return `<li class="${r.x.id === S.pair ? 'me' : ''}"><span class="pf" style="font-size:10px">${r.s.thru ? rank : '–'}</span><span style="display:flex;align-items:center;gap:6px">${chip(r.x, 12)}${r.x.id === S.pair ? '<b>' + esc(pairName(r.x)) + '</b>' : esc(pairName(r.x))}</span><span class="muted">thru ${r.s.thru}</span><span class="pf" style="font-size:10px;text-align:right">${r.s.thru ? fmt(r.s.diff) : '–'}</span></li>`;
     }).join('');
     let a = 0, b = 0;
     const body = H().map((h) => {
@@ -286,10 +315,16 @@
     if (!S.pair || !pairOf(S.pair)) S.screen = 'join';
     const v = { join: viewJoin, map: viewMap, challenge: viewChallenge, log: viewLog, score: viewScore }[S.screen];
     $app.innerHTML = v();
+    if (S.screen === 'log') keepDraft();
   }
 
   // ---------- actions ----------
   async function save() {
+    if (S.saving) return; // ignore double taps
+    S.saving = true;
+    try { await doSave(); } finally { S.saving = false; }
+  }
+  async function doSave() {
     const d = S.draft, h = H()[d.n - 1];
     const item = { pair: S.pair, hole: d.n, players: d.players, note: d.note };
     const strokes = d.players.map((p) => playerStrokes(p, h));
@@ -299,11 +334,12 @@
       const r = await postScore(item);
       S.scores[S.pair] = S.scores[S.pair] || { holes: {} };
       S.scores[S.pair].holes[String(d.n)] = r;
+      remember(S.pair, d.n, r);
     } catch (e) {
       if (e.status === 401) {
         S.busy = false;
         const c = window.prompt('Enter the event code (it is in the QR link, after ?k=)');
-        if (c && c.trim()) { S.code = c.trim(); LS.setItem('pg_code', S.code); return save(); }
+        if (c && c.trim()) { S.code = c.trim(); LS.setItem('pg_code', S.code); return doSave(); }
         toast('Scores need the event code. Scan the QR code again.'); return;
       }
       if (e.status) { S.busy = false; toast(e.message); return; }
@@ -313,6 +349,7 @@
       toast('No signal. Saved on this phone, will sync.');
     }
     S.busy = false;
+    S.draft = null; keepDraft();
     const diff = item.local.total - h.par * 2;
     const next = currentHole(S.pair);
     S.sel = (next || 9) - 1;
@@ -320,7 +357,7 @@
     go('map', line);
   }
 
-  $app.addEventListener('input', (e) => { if (e.target.dataset.bind === 'note' && S.draft) S.draft.note = e.target.value; });
+  $app.addEventListener('input', (e) => { if (e.target.dataset.bind === 'note' && S.draft) { S.draft.note = e.target.value; keepDraft(); } });
 
   $app.addEventListener('click', (e) => {
     const el = e.target.closest('[data-act]');
@@ -332,7 +369,7 @@
       case 'teeoff':
         S.pair = S.joinPick; LS.setItem('pg_pair', S.pair);
         S.sel = (currentHole(S.pair) || 9) - 1; go('map', "LET'S GO,\nTEAM!"); break;
-      case 'switch': S.pair = null; S.joinPick = null; LS.removeItem('pg_pair'); go('join', 'SEE YOU\nOUT THERE!'); break;
+      case 'switch': S.pair = null; S.joinPick = null; S.draft = null; LS.removeItem('pg_pair'); LS.removeItem('pg_draft'); go('join', 'SEE YOU\nOUT THERE!'); break;
       case 'nav': {
         const to = el.dataset.to;
         if (to === 'log') {
@@ -362,8 +399,20 @@
   // ---------- start ----------
   (async () => {
     render();
-    if (!(await load())) { $app.innerHTML = '<main class="main"><p class="h2 onmap">Can\'t reach the course. Check your signal and refresh.</p></main>'; return; }
-    if (S.pair && pairOf(S.pair)) { S.screen = 'map'; S.sel = (currentHole(S.pair) || 9) - 1; }
+    if (!(await load())) {
+      const cached = LS.getItem('pg_state');
+      if (!cached) { $app.innerHTML = '<main class="main"><p class="h2 onmap">Can\'t reach the course. Check your signal and refresh.</p></main>'; return; }
+      useState(JSON.parse(cached));
+      setTimeout(() => toast('No signal. Showing the last scores, saves will sync.'), 300);
+    }
+    if (S.pair && pairOf(S.pair)) {
+      S.screen = 'map'; S.sel = (currentHole(S.pair) || 9) - 1;
+      // Pick up a hole that was half logged when the page closed (e.g. after opening Directions).
+      try {
+        const k = JSON.parse(LS.getItem('pg_draft') || 'null');
+        if (k && k.pair === S.pair && k.draft && H()[k.draft.n - 1] && k.draft.players.some(logged)) { S.draft = k.draft; S.screen = 'log'; }
+      } catch (e) { LS.removeItem('pg_draft'); }
+    }
     render();
     flush();
     setInterval(poll, 10000);
