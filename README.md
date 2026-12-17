@@ -50,7 +50,7 @@ Everything lives in `src/course.json`:
 
 - `pairs`: the 7 pairs (`id` must stay unique, e.g. `p1`)
 - `holes`: bar name, address, `lat`/`lng` (right-click the pin in Google Maps to copy them), drink, par, and the challenge: `name`, `rule`, `fail` (text shown), `step` (points per "Challenge" tap)
-- `penalties`: spill, loo, didn't finish
+- `penalties`: spill, loo, munt, gimme
 
 Then run `npx wrangler deploy` again.
 
@@ -58,7 +58,8 @@ Then run `npx wrangler deploy` again.
 
 - One phone per pair. Tap your pair once; the phone remembers it.
 - On each hole both players drink and do the challenge. Log the first player's sips on the big button, switch tab, log the second's. Save unlocks once both are in.
-- Player strokes = sips (or 1 if downed in one) + penalties. Spill +1, loo +1, didn't finish +2, and each "Challenge" tap adds that hole's `step`.
+- Player strokes = sips (or 1 if downed in one) + penalties. Spill +1, loo +1, munt +5, and each "Challenge" tap adds that hole's `step`.
+- Gimme: can't finish the drink, or choose to skip it? Take a gimme and score par + 3 for that drink instead of counting sips.
 - Pair score for a hole = both players added. The leaderboard ranks pairs by strokes over or under par for the holes they've played (`thru`).
 - No signal? The save stays on the phone and syncs on the next check (every 10 seconds).
 - Wrong score? Tap the bar on the scorecard to fix it.

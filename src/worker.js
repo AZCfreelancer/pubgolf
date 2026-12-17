@@ -15,10 +15,11 @@ const int = (v, min, max) => {
 // Strokes for one player on one hole: sips (or 1 if downed in one) plus penalties.
 function playerStrokes(p, hole) {
   const pen = course.penalties;
-  return (p.one ? 1 : p.sips)
+  // Gimme: skip or give up on the drink and take par + 3 instead of counting sips.
+  return (p.gimme ? hole.par + pen.gimme : p.one ? 1 : p.sips)
     + (p.spill ? pen.spill : 0)
     + (p.loo ? pen.loo : 0)
-    + (p.noFinish ? pen.noFinish : 0)
+    + (p.munt ? pen.munt : 0)
     + p.challenge * hole.challenge.step;
 }
 
@@ -27,9 +28,9 @@ function cleanPlayer(raw) {
   const sips = int(raw.sips, 0, 30);
   const challenge = int(raw.challenge ?? 0, 0, 10);
   if (sips === null || challenge === null) return null;
-  const one = raw.one === true;
-  if (!one && sips === 0) return null; // a player must have logged something
-  return { sips, one, spill: raw.spill === true, loo: raw.loo === true, noFinish: raw.noFinish === true, challenge };
+  const one = raw.one === true, gimme = raw.gimme === true;
+  if (!one && !gimme && sips === 0) return null; // a player must have logged something
+  return { sips, one, gimme, spill: raw.spill === true, loo: raw.loo === true, munt: raw.munt === true, challenge };
 }
 
 async function readScores(env) {

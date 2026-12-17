@@ -44,9 +44,9 @@
   }
   function playerStrokes(p, hole) {
     const pen = S.course.penalties;
-    return (p.one ? 1 : p.sips) + (p.spill ? pen.spill : 0) + (p.loo ? pen.loo : 0) + (p.noFinish ? pen.noFinish : 0) + p.challenge * hole.challenge.step;
+    return (p.gimme ? hole.par + pen.gimme : p.one ? 1 : p.sips) + (p.spill ? pen.spill : 0) + (p.loo ? pen.loo : 0) + (p.munt ? pen.munt : 0) + p.challenge * hole.challenge.step;
   }
-  const logged = (p) => p.one || p.sips > 0;
+  const logged = (p) => p.gimme || p.one || p.sips > 0;
 
   function toast(msg) {
     const t = document.getElementById('toast');
@@ -247,7 +247,7 @@
 
   function newDraft(n) {
     const r = rec(S.pair, n);
-    const blank = () => ({ sips: 0, one: false, spill: false, loo: false, noFinish: false, challenge: 0 });
+    const blank = () => ({ sips: 0, one: false, gimme: false, spill: false, loo: false, munt: false, challenge: 0 });
     return { n, who: 0, players: r ? r.players.map((p) => ({ ...p })) : [blank(), blank()], note: r ? r.note || '' : '' };
   }
 
@@ -258,7 +258,7 @@
     const both = logged(d.players[0]) && logged(d.players[1]);
     const total = both ? playerStrokes(d.players[0], h) + playerStrokes(d.players[1], h) : 0;
     const pen = S.course.penalties;
-    const pens = [['spill', 'Spill', pen.spill], ['loo', 'Loo', pen.loo], ['noFinish', 'No finish', pen.noFinish]];
+    const pens = [['spill', 'Spill', pen.spill], ['loo', 'Loo', pen.loo], ['munt', 'Munt', pen.munt]];
     const mi = logged(pl) ? 1 - w : w; // whose sips still need logging
     return `<header class="bar"><button class="linkbtn" data-act="nav" data-to="map">◀ MAP</button><span style="font-size:22px">Hole ${h.n} · ${esc(h.bar)}</span><span class="badge">PAR ${h.par}</span></header>
       <main class="main">
@@ -266,10 +266,10 @@
         <button class="strip" data-act="peekcur"><b>CHALLENGE</b><span>${esc(h.challenge.name)}! ${esc(h.challenge.fail)}</span></button>
         <button class="tap" data-act="sip" aria-label="Add a sip for ${esc(p.players[w])}">
           <span class="lbl muted">TAP FOR EACH OF ${esc(p.players[w].toUpperCase())}'S SIPS</span>
-          <span class="big">${pl.one ? 1 : pl.sips}</span><span class="pf" style="font-size:12px">${(pl.one ? 1 : pl.sips) === 1 ? 'SIP' : 'SIPS'}</span>
+          <span class="big">${pl.gimme ? h.par + pen.gimme : pl.one ? 1 : pl.sips}</span><span class="pf" style="font-size:12px">${pl.gimme ? 'GIMME · PAR +' + pen.gimme : (pl.one ? 1 : pl.sips) === 1 ? 'SIP' : 'SIPS'}</span>
           <span class="diff ${diff > 0 ? 'over' : diff < 0 ? 'under' : ''}">${logged(pl) ? (diff === 0 ? 'ON PAR' : diff > 0 ? '+' + diff + ' OVER PAR' : -diff + ' UNDER PAR') : 'PAR ' + h.par}</span>
         </button>
-        <div class="grid2" style="gap:10px"><button class="pill" data-act="undo">− UNDO SIP</button><button class="pill ${pl.one ? 'on' : ''}" data-act="one" aria-pressed="${pl.one}">IN ONE! = 1</button></div>
+        <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px"><button class="pill" data-act="undo">− UNDO</button><button class="pill ${pl.one ? 'on' : ''}" data-act="one" aria-pressed="${pl.one}">IN ONE!</button><button class="pill ${pl.gimme ? 'on' : ''}" data-act="gimme" aria-pressed="${pl.gimme}">GIMME +${pen.gimme}</button></div>
         <div class="grid4" role="group" aria-label="Penalties">
           ${pens.map(([k, l, v]) => `<button class="pen ${pl[k] ? 'on' : ''}" data-act="pen" data-k="${k}" aria-pressed="${pl[k]}"><b>+${v}</b><span>${l}</span></button>`).join('')}
           <button class="pen ${pl.challenge ? 'on' : ''}" data-act="chal" aria-label="Challenge penalty, tap to add"><b>+${pl.challenge * h.challenge.step || h.challenge.step}</b><span>${pl.challenge ? 'Challenge ×' + pl.challenge : 'Challenge'}</span></button>
@@ -387,9 +387,10 @@
       case 'ready': if (!S.draft || S.draft.n !== S.hole) S.draft = newDraft(S.hole); go('log', 'GO GO GO!'); break;
       case 'edit': S.draft = newDraft(Number(el.dataset.n)); go('log', 'FIXING THE\nBOOKS, EH?'); break;
       case 'who': d.who = Number(el.dataset.i); render(); break;
-      case 'sip': pl.one = false; pl.sips = Math.min(30, pl.sips + 1); render(); break;
-      case 'undo': pl.one = false; pl.sips = Math.max(0, pl.sips - 1); render(); break;
-      case 'one': pl.one = !pl.one; render(); break;
+      case 'sip': pl.one = false; pl.gimme = false; pl.sips = Math.min(30, pl.sips + 1); render(); break;
+      case 'undo': pl.one = false; pl.gimme = false; pl.sips = Math.max(0, pl.sips - 1); render(); break;
+      case 'one': pl.one = !pl.one; if (pl.one) pl.gimme = false; render(); break;
+      case 'gimme': pl.gimme = !pl.gimme; if (pl.gimme) pl.one = false; render(); break;
       case 'pen': pl[el.dataset.k] = !pl[el.dataset.k]; render(); break;
       case 'chal': pl.challenge = (pl.challenge + 1) % 4; render(); break;
       case 'save': save(); break;

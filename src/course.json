@@ -69,7 +69,8 @@
   "penalties": {
     "spill": 1,
     "loo": 1,
-    "noFinish": 2
+    "munt": 5,
+    "gimme": 3
   },
   "holes": [
     {
@@ -188,11 +189,11 @@
       "station": "Molly's Mulligan",
       "address": "HaYarkon St 100",
       "drink": "Guinness",
-      "par": 2,
+      "par": 3,
       "challenge": {
-        "name": "Fore! + new names",
-        "rule": "Anyone can shout FORE! at any time and everyone ducks; last one down pays. And no usual names: call each other anything but what you normally do.",
-        "fail": "+1 for last down, +1 per usual name",
+        "name": "Split the G",
+        "rule": "Your first sip of the Guinness has to stop exactly on the G of the logo. The other pairs judge it.",
+        "fail": "+1 if you miss the G",
         "step": 1
       }
     },
